@@ -1,0 +1,22 @@
+# .gitignore - Autoheal - START
+
+# ========================================
+# CI/CD Build-Artefakte (lokaler Pipeline-Test)
+# ========================================
+dist/
+
+# ========================================
+# Lokale Overrides / echte Secrets
+# ========================================
+.env.local
+.env.*.local
+docker-compose.*.local.yml
+docker-compose.*.local.yaml
+
+# ========================================
+# IDE / OS
+# ========================================
+*.iml
+.DS_Store
+
+# .gitignore - Autoheal - ENDE

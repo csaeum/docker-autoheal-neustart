@@ -1,0 +1,27 @@
+# docker-compose.yaml - Autoheal - START
+services:
+  autoheal:
+    image: willfarrell/autoheal:${AUTOHEAL_IMAGE_TAG}
+    container_name: ${COMPOSE_PROJECT_NAME}
+    environment:
+      - TZ=${TIMEZONE}
+      # Nur Container mit diesem Label ueberwachen (siehe .env)
+      - AUTOHEAL_CONTAINER_LABEL=${AUTOHEAL_CONTAINER_LABEL}
+      - AUTOHEAL_INTERVAL=${AUTOHEAL_INTERVAL}
+      - AUTOHEAL_START_PERIOD=${AUTOHEAL_START_PERIOD}
+      - AUTOHEAL_DEFAULT_STOP_TIMEOUT=${AUTOHEAL_DEFAULT_STOP_TIMEOUT}
+      - AUTOHEAL_ONLY_MONITOR_RUNNING=${AUTOHEAL_ONLY_MONITOR_RUNNING}
+      - CURL_TIMEOUT=${CURL_TIMEOUT}
+      # Leer = keine Benachrichtigung
+      - WEBHOOK_URL=${WEBHOOK_URL}
+    volumes:
+      # RW noetig: Autoheal muss Container ueber die Docker-API neu starten koennen
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+      - /etc/localtime:/etc/localtime:ro
+    restart: always
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+# docker-compose.yaml - Autoheal - ENDE
